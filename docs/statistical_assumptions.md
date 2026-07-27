@@ -1,0 +1,2 @@
+# Statistical assumptions
+Input must be normalized/transformed expression, not silently interpreted raw counts. Coordinates must be finite 2-D/3-D values. Duplicate coordinates are accepted. The symmetric kNN construction connects every node but may contain disconnected components; global or row normalization is recorded. Constant/near-zero-variance genes return NaN. Sparse matrices are densified only by configured gene chunks. Permutation count, alternative, and seed are recorded.

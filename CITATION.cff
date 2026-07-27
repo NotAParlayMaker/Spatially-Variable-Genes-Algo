@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: dual-barrier-svg
+message: "Please cite this software and the version used."
+type: software
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/NotAParlayMaker/Spatially-Variable-Genes-Algo"
+authors:
+  - name: "dual-barrier-svg contributors"
