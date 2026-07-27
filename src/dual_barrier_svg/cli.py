@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .benchmark import DualBarrierSimulator, PhaseTransitionAnalyzer
-from .engine import DualBarrierScorer, MoranIScorer
+from .engine import MoranIScorer, SpatialSensitivityPipeline
 from .evaluation import SVGVisualizer
 
 
@@ -35,16 +35,20 @@ def main(argv: list[str] | None = None) -> None:
     args = parser().parse_args(argv)
     if args.command == "score":
         data = ad.read_h5ad(args.input)
-        scorer = DualBarrierScorer(MoranIScorer(args.neighbors, args.permutations))
+        scorer = SpatialSensitivityPipeline(
+            MoranIScorer(args.neighbors, args.permutations)
+        )
         scorer.score(data).write_h5ad(args.output)
     elif args.command == "benchmark":
-        scorer = DualBarrierScorer(MoranIScorer(n_permutations=20))
+        scorer = SpatialSensitivityPipeline(MoranIScorer(n_permutations=20))
         analyzer = PhaseTransitionAnalyzer(scorer, DualBarrierSimulator())
         grid = np.linspace(0, 1, args.steps)
         analyzer.scan(grid, grid, args.replicates).to_csv(args.output, index=False)
     else:
         frame = pd.read_csv(args.input)
-        SVGVisualizer.plot_phase_transition(frame).savefig(args.output, bbox_inches="tight")
+        SVGVisualizer.plot_phase_transition(frame).savefig(
+            args.output, bbox_inches="tight"
+        )
 
 
 if __name__ == "__main__":
